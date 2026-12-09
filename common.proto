@@ -10,6 +10,8 @@ package tofnd;
 // - ML_DSA_65: raw FIPS 204 public key (1952 bytes) and signature (3309 bytes)
 //
 // ML_DSA_65 signs msg_to_sign as is, with pure ML-DSA (not HashML-DSA) and an empty context string.
+// Its signatures are hedged (randomized): signing the same request twice gives two different valid
+// signatures, while ECDSA and ED25519 signatures are deterministic.
 enum Algorithm {
     ALGORITHM_ECDSA = 0;
     ALGORITHM_ED25519 = 1;
